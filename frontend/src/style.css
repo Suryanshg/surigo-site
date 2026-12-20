@@ -6,6 +6,8 @@
   --text-color: #333;
   --primary-color: #5a8af1;   /* Richer blue */
   --accent-color: #F59E0B;    /* Amber — used for highlights & shadows */
+  --content-width: 1150px;    /* Shared by <main> and the header's <nav> so edges line up */
+  --page-gutter: 1.5rem;
 }
 
 /* A basic reset to remove default browser spacing and size elements predictably */
@@ -22,6 +24,9 @@ body {
   margin: 0;
   padding: 0;
   background-color: var(--bg-color);
+  /* Subtle dot grid so the space outside the content column feels intentional */
+  background-image: radial-gradient(rgba(51, 51, 51, 0.13) 1px, transparent 1px);
+  background-size: 22px 22px;
   color: var(--text-color);
   line-height: 1.6;
   font-size: 0.9rem;
@@ -29,7 +34,7 @@ body {
 
 header {
   background-color: #fff;
-  padding: 1rem 1.5rem;
+  padding: 1rem 0;
   border-bottom: 3px solid var(--text-color);
   box-shadow: 0 4px 0px 0px var(--text-color);
   position: sticky;
@@ -43,6 +48,10 @@ nav {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  /* Same column as <main>: the bar spans the screen, its links align with the content */
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
 }
 
 .nav-links {
@@ -207,6 +216,7 @@ nav i {
   /* Nav links on left, hamburger on right */
   nav {
     justify-content: space-between;
+    padding: 0;
   }
 
   /* Show nav-links as icon-only to save space */
@@ -244,9 +254,9 @@ nav i {
 
 
 main {
-  max-width: 850px;
+  max-width: var(--content-width);
   margin: auto;
-  padding: 0.75rem;
+  padding: 0.75rem var(--page-gutter);
 }
 
 /* Bio Section */
@@ -343,7 +353,7 @@ main {
   font-size: 0.9rem;
   color: #666;
   line-height: 1.6;
-  max-width: 520px;
+  max-width: 600px;
 }
 
 /* Stat chips row */
@@ -459,6 +469,39 @@ main {
   line-height: 1.7;
 }
 
+/* Wide screens: hero on the left, "Beyond the Code" as a side panel */
+@media (min-width: 1100px) {
+  #bio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    align-items: stretch;
+  }
+
+  /* Hero is narrower beside the panel: center its content and shrink the name to fit */
+  .bio-hero {
+    align-items: center;
+  }
+
+  .bio-hero-text h1 {
+    font-size: 3.3rem;
+  }
+
+  /* Side panel: one compact item per row */
+  .fun-section {
+    padding: 1.5rem 1.5rem;
+  }
+
+  .fun-grid {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .fun-item {
+    padding: 7px 14px;
+    font-size: 0.9rem;
+  }
+}
+
 /* Fun Section */
 .fun-section {
   background-color: #fff;
@@ -556,7 +599,7 @@ main {
 }
 
 .education-item {
-  margin-bottom: 2rem;
+  margin-bottom: 0;
   background-color: #fff;
   border: 3px solid var(--text-color);
   border-radius: 12px;
@@ -568,6 +611,19 @@ main {
 .education-item:hover {
   transform: translate(-4px, -4px);
   box-shadow: 10px 10px 0px 0px var(--text-color);
+}
+
+/* Degrees side by side on wide screens, stacked below 900px */
+#education-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem;
+}
+
+@media (max-width: 900px) {
+  #education-container {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ── Education Card Layout ─────────────────────── */
@@ -730,9 +786,52 @@ main {
 }
 
 .exp-body {
+  display: none;
   margin-top: 1.5rem;
   padding-top: 1.5rem;
   border-top: 2px dashed #ddd;
+}
+
+.experience-item.open .exp-body {
+  display: block;
+}
+
+/* Wide screens: bullets on the left (capped for readable line length),
+   skill badges in a narrow column on the right */
+@media (min-width: 900px) {
+  .experience-item.open .exp-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 240px;
+    gap: 2.5rem;
+  }
+
+  .exp-main {
+    max-width: 80ch;
+  }
+
+  .exp-aside {
+    border-left: 2px dashed #ddd;
+    padding-left: 1.5rem;
+  }
+
+  .exp-aside .exp-skills {
+    margin-top: 0;
+  }
+}
+
+.exp-skills-label {
+  font-size: 0.7rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #aaa;
+  margin: 1rem 0 0.5rem;
+}
+
+@media (min-width: 900px) {
+  .exp-skills-label {
+    margin-top: 0;
+  }
 }
 
 
@@ -774,6 +873,41 @@ main {
   margin: 0.5rem 0;
   color: var(--text-color);
   font-weight: 500;
+}
+
+/* Experience highlights (grouped bullet lists) */
+.exp-highlight + .exp-highlight {
+  margin-top: 1.1rem;
+}
+
+.exp-highlight-heading {
+  font-weight: 800;
+  font-size: 1rem;
+  color: var(--text-color);
+  margin-bottom: 0.35rem;
+}
+
+.exp-points,
+.project-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  color: var(--text-color);
+  font-weight: 500;
+}
+
+.exp-points li,
+.project-points li {
+  margin: 0.3rem 0;
+  line-height: 1.55;
+}
+
+.exp-points li::marker,
+.project-points li::marker {
+  color: var(--accent-color);
+}
+
+.project-points {
+  font-size: 0.9rem;
 }
 
 /* Experience skill badges */
@@ -1023,175 +1157,6 @@ main {
 .skill-badge:hover {
   transform: translate(-2px, -2px);
   box-shadow: 4px 4px 0px 0px var(--accent-color);
-}
-
-/* Chat Sidebar Styles */
-#chat-toggle-btn {
-  position: fixed;
-  bottom: 30px;
-  right: 30px;
-  padding: 14px 28px;
-  background-color: var(--primary-color);
-  color: white;
-  border: 3px solid var(--text-color);
-  border-radius: 12px;
-  cursor: pointer;
-  box-shadow: 6px 6px 0px 0px var(--text-color);
-  font-size: 1.1rem;
-  font-weight: 800;
-  transition: all 0.2s ease;
-}
-
-#chat-toggle-btn:hover {
-  transform: translate(-4px, -4px);
-  box-shadow: 10px 10px 0px 0px var(--text-color);
-}
-
-#chat-sidebar {
-  position: fixed;
-  bottom: 100px;
-  right: 30px;
-  width: 350px;
-  background-color: #fff;
-  border: 4px solid var(--text-color);
-  border-radius: 16px;
-  box-shadow: 8px 8px 0px 0px var(--text-color);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.3s ease;
-  z-index: 2000;
-}
-
-#chat-sidebar.hidden {
-  transform: translateY(30px) scale(0.95);
-  opacity: 0;
-  pointer-events: none;
-}
-
-.chat-header {
-  background-color: var(--primary-color);
-  color: #fff;
-  padding: 16px 20px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 4px solid var(--text-color);
-}
-
-.chat-header h2 {
-  margin: 0;
-  font-size: 1.25rem;
-  font-weight: 800;
-}
-
-#chat-close-btn {
-  background: none;
-  border: 3px solid transparent;
-  color: #fff;
-  font-size: 1.5rem;
-  cursor: pointer;
-  line-height: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  transition: all 0.2s ease;
-}
-
-#chat-close-btn:hover {
-  background-color: #fff;
-  color: var(--primary-color);
-  border: 3px solid var(--text-color);
-  box-shadow: 3px 3px 0px 0px var(--text-color);
-  transform: translate(-1px, -1px);
-}
-
-#chat-box {
-  height: 380px;
-  overflow-y: auto;
-  padding: 20px;
-  background-color: var(--bg-color);
-}
-
-#chat-form {
-  display: flex;
-  padding: 16px;
-  gap: 12px;
-  background-color: #fff;
-  border-top: 4px solid var(--text-color);
-}
-
-#user-input {
-  flex-grow: 1;
-  min-width: 0;
-  padding: 12px;
-  border: 3px solid var(--text-color);
-  border-radius: 8px;
-  font-size: 1rem;
-  background-color: #fff;
-  color: var(--text-color);
-  font-weight: 500;
-  transition: all 0.2s ease;
-}
-
-#user-input:focus {
-  outline: none;
-  box-shadow: 4px 4px 0px 0px var(--text-color);
-  transform: translate(-2px, -2px);
-}
-
-#send-btn {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  padding: 12px 16px;
-  background-color: var(--primary-color);
-  color: white;
-  border: 3px solid var(--text-color);
-  border-radius: 8px;
-  cursor: pointer;
-  font-weight: 800;
-  font-size: 1rem;
-  transition: all 0.2s ease;
-}
-
-#send-btn:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 4px 4px 0px 0px var(--text-color);
-}
-
-/* ── Chat — Mobile overrides ───────────────────────── */
-@media (max-width: 768px) {
-  /* Smaller, closer-to-corner toggle button */
-  #chat-toggle-btn {
-    bottom: 16px;
-    right: 16px;
-    padding: 10px 16px;
-    font-size: 0.85rem;
-    box-shadow: 4px 4px 0px 0px var(--text-color);
-  }
-
-  /* Full-width bottom sheet instead of a floating card */
-  #chat-sidebar {
-    bottom: 0;
-    right: 0;
-    left: 0;
-    width: 100%;
-    border-radius: 16px 16px 0 0;  /* rounded top corners only */
-    border-left: none;
-    border-right: none;
-    border-bottom: none;
-    box-shadow: 0 -4px 0px 0px var(--text-color);
-  }
-
-  /* Taller chat box to use the extra vertical space */
-  #chat-box {
-    height: 45vh;
-  }
 }
 
 /* ── Hero section mobile overrides (must be AFTER desktop rules) ── */

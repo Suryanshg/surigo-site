@@ -22,6 +22,21 @@ funSectionContainer.innerHTML = `
     <div class="fun-grid">${funItems}</div>
 `;
 
+// Bullet list helper
+const renderPoints = (points, className) =>
+    `<ul class="${className}">${points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+
+// Experience: grouped bullets (`highlights`), falling back to a plain `description`
+const renderHighlights = (exp) => {
+    if (!exp.highlights) return exp.description ? `<p>${exp.description}</p>` : '';
+    return exp.highlights.map(h => `
+        <div class="exp-highlight">
+            ${h.heading ? `<div class="exp-highlight-heading">${h.heading}</div>` : ''}
+            ${renderPoints(h.points, 'exp-points')}
+        </div>
+    `).join('');
+};
+
 // Experience
 const experienceContainer = document.getElementById('experience-container');
 experienceData.forEach((exp, index) => {
@@ -54,28 +69,22 @@ experienceData.forEach((exp, index) => {
                 <i class="fa-solid fa-chevron-down exp-chevron"></i>
             </div>
         </div>
-        <div class="exp-body" style="display: ${isOpen ? 'block' : 'none'};">
-            <p>${exp.description}</p>
-            ${expSkillBadges ? `<div class="exp-skills">${expSkillBadges}</div>` : ''}
+        <div class="exp-body">
+            <div class="exp-main">${renderHighlights(exp)}</div>
+            ${expSkillBadges ? `
+            <aside class="exp-aside">
+                <div class="exp-skills-label">Skills</div>
+                <div class="exp-skills">${expSkillBadges}</div>
+            </aside>` : ''}
         </div>
     `;
 
-    // Add click listener for accordion toggle
+    // Accordion toggle: visibility is driven by the `.open` class in CSS
     const header = expItem.querySelector('.experience-header');
-    const body = expItem.querySelector('.exp-body');
-    
+
     header.addEventListener('click', () => {
-        const currentlyOpen = expItem.classList.contains('open');
-        
-        if (currentlyOpen) {
-            expItem.classList.remove('open');
-            body.style.display = 'none';
-            header.setAttribute('aria-expanded', 'false');
-        } else {
-            expItem.classList.add('open');
-            body.style.display = 'block';
-            header.setAttribute('aria-expanded', 'true');
-        }
+        const nowOpen = expItem.classList.toggle('open');
+        header.setAttribute('aria-expanded', String(nowOpen));
     });
 
     // Keyboard support (Enter/Space)
@@ -137,6 +146,16 @@ projectsData.forEach(proj => {
            </a>`
         : '';
 
+    const hfBtn = proj.hfLink
+        ? `<a href="${proj.hfLink}" target="_blank" class="project-github-link" aria-label="Hugging Face">
+               <span aria-hidden="true">🤗</span>
+           </a>`
+        : '';
+
+    const bodyHTML = proj.points
+        ? renderPoints(proj.points, 'project-points')
+        : `<p>${proj.description}</p>`;
+
     const badges = proj.skills.map(s => `<span class="project-badge">${s}</span>`).join('');
 
     const initials = proj.title.split(' ').slice(0, 2).map(w => w[0] || '').join('').toUpperCase();
@@ -152,10 +171,11 @@ projectsData.forEach(proj => {
                     <h3>${proj.title}</h3>
                     <div class="project-links">
                         ${pdfBtn}
+                        ${hfBtn}
                         ${githubBtn}
                     </div>
                 </div>
-                <p>${proj.description}</p>
+                ${bodyHTML}
                 <div class="project-badges">${badges}</div>
             </div>
         </div>
@@ -188,24 +208,6 @@ skillsContainer.querySelectorAll('.skill-tab').forEach(tab => {
         tab.classList.add('active');
         skillsContainer.querySelector(`.skills-panel[data-index="${idx}"]`).classList.add('active');
     });
-});
-
-// --- Chat Logic ---
-const chatToggleBtn = document.getElementById('chat-toggle-btn');
-const chatCloseBtn = document.getElementById('chat-close-btn');
-const chatSidebar = document.getElementById('chat-sidebar');
-
-
-chatToggleBtn.addEventListener('click', () => {
-  if (chatSidebar.classList.contains('hidden')) {
-    chatSidebar.classList.remove('hidden');
-  } else {
-    chatSidebar.classList.add('hidden');
-  }    
-});
-
-chatCloseBtn.addEventListener('click', () => {
-    chatSidebar.classList.add('hidden');
 });
 
 // --- Hamburger Menu Logic ---

@@ -6,9 +6,9 @@ import imgAgenticGraphRAG from './assets/images/AgenticGraphRAG.png';
 import imgAICarRacing from './assets/images/AI-CarRacing.png';
 
 export const heroAboutText = `
-MS CS student at WPI building on 3 years of engineering enterprise software at Visa Inc. 
-Specializing in scalable distributed systems and applied AI — 
-currently researching LLM Interpretability and ASR Correction Intelligence.
+MS CS at WPI (Dec 2026, 4.0 GPA), with 3 years building reactive, high-throughput payment systems at Visa.
+I work across distributed systems and applied AI. My research covers LLM interpretability (EACL 2027)
+and self-querying ASR for meeting assistants.
 `
 
 export const funFacts = {
@@ -18,35 +18,114 @@ export const funFacts = {
         { emoji: "⚽", label: "Cheering for Real Madrid" },
         { emoji: "💪🏼", label: "Hypertrophy Training" },
         { emoji: "🍔", label: "Culinary Exploration" },
-        { emoji: "🎱", label: "Cue sports tactician" },
         { emoji: "🧑‍🍳", label: "Kitchen Alchemist" },
+        { emoji: "🎱", label: "Cue sports tactician" },
+        { emoji: "♟️", label: "Hunting for checkmates" },
     ]
 };
 
 
+// Experience entries use `highlights`: grouped bullet lists, one group per
+// sub-project. main.js falls back to a plain `description` string if present.
 export const experienceData = [
     {
         title: "Senior Software Engineer",
         company: "Visa Inc.",
         logoClass: "fa-brands fa-cc-visa",
-        date: "July 2024 - June 2025",
-        description: "Engineered high-impact developer tools and AI solutions to accelerate internal software workflows. Built an agentic CLI tool in Python and LangChain that auto-remediates SonarQube code smells such as unused imports and duplicated code with human-in-the-loop review, adopted by pilot teams. Prototyped an LLM-powered IntelliJ code-search plugin using TreeSitter and MongoDB text search to eliminate cross-timezone dependencies on library-owning teams for API contracts and usage examples. Developed a programmable API simulator with GraalVM JavaScript, Spring WebFlux, and MongoDB that was adopted across teams to mock 100+ endpoints, unblocking integration testing for services still in delivery. Architected a RAG chatbot using GPT-4o and text-embedding-ada-002 over PDFs and Confluence that became the go-to reference tool for a PM Director and VP. Drove GenAI adoption across roughly 30 engineers through internal tech talks and onboarding onto GitHub Copilot and internal LLM tooling, while leading detail-oriented pull request reviews to mentor peers.",
-        skills: ["RAG", "MongoDB", "Langchain", "Agentic AI & Prompt Engineering"]
+        date: "July 2024 – June 2025",
+        highlights: [
+            {
+                heading: "Dynamic Currency Conversion",
+                points: [
+                    "Built, on a team, a reactive microservice (Java, Spring WebFlux, reactive PostgreSQL) that lets users register a target foreign-exchange rate, matches live market rates against those standing requests, and notifies users on fulfillment. Delivered feature-complete ahead of launch.",
+                    "Owned the rate-ingestion path end to end: a scheduled 30-minute integration with Visa's internal EFX rate service feeding an async Caffeine cache across 55 currencies, chosen so cache refresh never stalls the reactive request path."
+                ]
+            },
+            {
+                heading: "ResponseMan: Programmable REST API Simulator",
+                points: [
+                    "Built a programmable REST API simulator (GraalVM JavaScript, Spring WebFlux, MongoDB) that unblocked integration testing against downstream services that were still in delivery, unavailable or flaky. Adopted by 10+ teams to mock 100+ endpoints, replacing the ~1 day each team spent hand-rolling throwaway simulators."
+                ]
+            },
+            {
+                heading: "Agentic SonarQube Remediation CLI",
+                points: [
+                    "Built an agentic CLI (Python, LangChain, GPT-4o, Mistral NeMo) that remediates SonarQube code smells, with human-in-the-loop review on every run. It replaced a ~1-day-per-repo manual chore each monthly release.",
+                    "Shipped the first version in 2 weeks against a ~1-month estimate, despite deliberately unclear PoC requirements.",
+                    "Drove adoption across 5 pilot teams, reaching 10+ findings remediated per session per team. Pilot use mapped what the agent could handle: info and minor findings worked zero-shot, while major and critical ones needed human correction."
+                ]
+            },
+            {
+                heading: "LLM-based Developer Tooling Prototypes",
+                points: [
+                    "Prototyped an LLM-powered IntelliJ code-search plugin (TreeSitter, MongoDB text search) over access-restricted internal repos, removing cross-timezone dependencies on library-owning teams for API usage examples.",
+                    "Built a RAG chatbot proof of concept (GPT-4o, text-embedding-ada-002) over PDFs and Confluence to centralize scattered product documentation for PMs."
+                ]
+            },
+            {
+                heading: "Engineering Culture",
+                points: [
+                    "Drove GenAI adoption across ~30 engineers through internal tech talks on giving LLM tools the right context, and onboarded developers onto GitHub Copilot and internal LLM tooling.",
+                    "Led detail-oriented pull request reviews to enforce code quality and mentor peers."
+                ]
+            }
+        ],
+        skills: ["Java (Spring WebFlux)", "Python", "LangChain", "Agentic AI", "RAG", "MongoDB", "Caffeine"]
     },
     {
         title: "Software Engineer",
         company: "Visa Inc.",
         logoClass: "fa-brands fa-cc-visa",
-        date: "June 2022 - June 2024",
-        description: "Engineered reactive Java microservices with Spring WebFlux for Visa's multi-datacenter Alias Directory Service, which resolves a consumer's email or phone number into their card and bank account details for client banks and digital wallets, sustaining 500+ requests/sec per service at sub-10ms P99 latency. De-risked the service's migration from Visa's datacenter to GCP by load-testing realistic client traffic with JMeter, implementing message-level encryption with Nimbus JOSE, and configuring mTLS for secure transit over the public internet. Eliminated performance bottlenecks across the stack, raising throughput 50% and cutting CPU utilization 21% and P99 latency 30%, including diagnosing CPU saturation via VisualVM profiling that traced blocking calls from shared platform libraries. Cut build times 72% by stripping legacy repos of dead code and redundant dependencies, and built automated Postman and Newman test pipelines that reduced production bugs 75%. Stood up the service's first consolidated observability stack with Prometheus, Micrometer, and Grafana, while sustaining 90%+ test coverage and resolving Checkstyle, SonarQube, and NexusIQ findings to meet release-gate compliance.",
-        skills: ["Java (Spring Boot / Spring WebFlux)", "Load Testing", "Prometheus & Grafana", "CI/CD Automation", "Latency & Throughput Optimization"]
+        date: "June 2022 – June 2024",
+        highlights: [
+            {
+                heading: "Alias Directory Service: Reactive Microservices",
+                points: [
+                    "Engineered reactive microservices (Spring WebFlux) for Visa's multi-datacenter Alias Directory Service, which resolves a consumer's email or phone number into card and bank account details for 100+ client banks across CEMEA.",
+                    "Load-tested to 500 TPS per service against 250 TPS production volume, at P99 latencies from ~10 ms on stateless services to ~200 ms on stateful, database-backed ones.",
+                    "Load testing surfaced race conditions in read-then-conditional-write paths that were invisible at production volume. Fixed them by converting those paths to atomic upserts.",
+                    "Used VisualVM profiling to trace event-loop threads blocked inside shared platform libraries documented as non-blocking. An experiment excluding them raised throughput 50% and cut CPU 21% and P99 latency 30%, evidence that drove the platform team toward reactive support.",
+                    "Built the services' first consolidated observability stack (Prometheus, Micrometer, Grafana)."
+                ]
+            },
+            {
+                heading: "Data Migration & Directory Consolidation",
+                points: [
+                    "De-risked migrating Alias Directory data from Visa's datacenter to GCP, consolidating a directory inherited through an acquisition. Load-tested realistic client traffic (JMeter) and implemented message-level encryption (Nimbus JOSE) and mTLS for transit over the public internet.",
+                    "Migrated client banks in phases, smallest first, with both datacenters live for 6 weeks. Wrote a client-agnostic rollback script in advance, so one bank's migration could be undone without affecting the other 99+."
+                ]
+            },
+            {
+                heading: "Engineering Quality & Delivery",
+                points: [
+                    "Cut build times 72% by stripping legacy repos of dead code, unused dependencies and redundant Maven plugins.",
+                    "Built automated test pipelines (Postman, Newman, Bash) targeting API contract drift and DB write inconsistencies, reducing reported production bugs 75%.",
+                    "Sustained 90%+ test coverage and met release-gate compliance through Checkstyle, SonarQube and NexusIQ remediation."
+                ]
+            },
+            {
+                heading: "Production Support & Stakeholders",
+                points: [
+                    "Root-caused production incidents through Splunk and Loki log tracing with correlation-ID distributed tracing across the datacenter and GCP, shipping code fixes and per-client DB repair scripts.",
+                    "Demoed every Alias Directory feature to VPs, Senior Directors and PMs, and co-drafted release notes and client-facing communications for the migration."
+                ]
+            }
+        ],
+        skills: ["Java (Spring Boot / Spring WebFlux)", "Load Testing", "Prometheus & Grafana", "CI/CD Automation", "Latency & Throughput Optimization", "Distributed Tracing"]
     },
     {
         title: "Software Engineer Intern",
         company: "Visa Inc.",
         logoClass: "fa-brands fa-cc-visa",
         date: "May 2020 – July 2020, May 2021 – August 2021",
-        description: "Optimized outbound HTTP call configurations for Visa's Alias Directory service through targeted performance testing, boosting application throughput by 25%. Built \"Visa Touch,\" a proof-of-concept web application for generating and delivering personalized digital e-gift cards, engineering its backend from scratch with Java and Spring Boot alongside a PostgreSQL database for transactional storage. Also authored a technical white paper proposing a facial recognition-based biometric payment framework, analyzing security protocols and scalability constraints to inform Visa's long-term contactless payment strategy.",
+        highlights: [
+            {
+                points: [
+                    "Optimized outbound HTTP call configurations for Visa's Alias Directory service through performance testing, boosting throughput 25%.",
+                    "Built \"Visa Touch\", a Spring Boot + PostgreSQL web app for sending personalized e-gift cards, and authored a white paper proposing facial-recognition-based contactless payments."
+                ]
+            }
+        ],
         skills: ["Java (Spring Boot)", "PostgreSQL", "Performance Testing", "RESTful APIs"]
     }
 ];
@@ -57,24 +136,24 @@ export const skillsData = [
         skillsList: ["Java", "Python", "JavaScript", "C++", "C", "Bash"]
     },
     {
-        skillType: "AI/ML", 
-        skillsList: ["PyTorch", "vLLM", "NumPy", "LangChain", "LangGraph", "Hugging Face", "Tensorboard", "Pandas", "RAG", "Gymnasium"]
-    }, 
+        skillType: "AI/ML",
+        skillsList: ["PyTorch", "vLLM", "NumPy", "LangChain", "LangGraph", "Hugging Face", "Tensorboard", "Pandas", "RAG", "LoRA / QLoRA", "LLM-as-a-Judge", "Gymnasium"]
+    },
     {
         skillType: "Backend & Web",
-        skillsList: ["Spring Boot", "Spring WebFlux", "FastAPI", "GraalVM", "Maven", "Postman", "Apache Kafka"]
+        skillsList: ["Spring Boot", "Spring WebFlux", "FastAPI", "GraalVM", "Maven", "Postman", "Mockito", "Apache Kafka", "Caffeine", "REST APIs"]
     },
     {
         skillType: "Databases",
         skillsList: ["MongoDB", "MySQL", "PostgreSQL", "Neo4j", "ChromaDB"]
     },
     {
-        skillType: "DevOps",
-        skillsList: ["Git", "Linux", "Docker", "GitHub Actions", "AWS", "GCP", "Grafana", "Prometheus", "Splunk", "JMeter", "VisualVM"]
+        skillType: "DevOps & Observability",
+        skillsList: ["Git", "Linux", "Docker", "GitHub Actions", "AWS", "GCP", "Azure", "SLURM", "Grafana", "Prometheus", "Splunk", "Loki", "JMeter", "VisualVM", "Distributed Tracing"]
     },
     {
         skillType: "Agentic Engineering",
-        skillsList: ["Claude Code", "Antigravity", "GitHub Copilot"]
+        skillsList: ["Claude Code", "Antigravity", "GitHub Copilot", "MCP", "Spec-driven workflows (CLAUDE.md / AGENTS.md)", "Human-in-the-loop guardrails"]
     },
 
 ];
@@ -83,7 +162,7 @@ export const educationData = [
     {
         institution: "Worcester Polytechnic Institute",
         degree: "M.S. Computer Science",
-        date: "Expected in Dec 2026",
+        date: "Dec 2026",
         coursework: "Generative AI, Natural Language Processing, Reinforcement Learning, MLDevOps",
         awards: "Best Paper Presentation (Generative AI course)",
         gpa: "4.0"
@@ -93,23 +172,37 @@ export const educationData = [
         degree: "B.S. Computer Science",
         date: "May 2022",
         coursework: "Machine Learning, Artificial Intelligence, Analysis of Algorithms, Data Visualization, Software Engineering",
-        awards: "High Distinction, Presidential Merit Scholarship, Provost's Major Qualifying Project Award (Honourable Mention), Charles O Thompson Scholar",
+        awards: "High Distinction, Presidential Merit Scholarship, Provost's Major Qualifying Project Award (Honorable Mention), Charles O. Thompson Scholar",
         gpa: "3.93"
     }
 ];
 
+// Projects use `points` (bullet list). Optional links: `link` (GitHub),
+// `pdfLink` (paper), `hfLink` (Hugging Face).
 export const projectsData = [
     {
-        title: "Soft Prompts Interpretability (Research)",
-        description: "Co-first-authored a paper under review at EMNLP proposing a dedicated translator — a LoRA fine-tuned Llama-3.1-8B-Instruct model — that converts continuous soft prompt embeddings into fluent, human-readable task descriptions. Outperformed the prior training-free state of the art (InSPEcT) on every interpretability benchmark, including 0.80 Recall / 0.68 F1 on a 5,500-task classification suite where InSPEcT scored 0/0, and 0.252 vs 0.143 ROUGE-L on general instruction tasks. Engineered two Datasets-of-Datasets spanning 5,500 synthetic tasks and 2.75M sentences via vLLM with Pydantic-guided decoding, managed through a schema-validated SQLite pipeline.",
+        title: "Learning to Translate from Soft to Hard LLM Prompts",
+        points: [
+            "Co-first-authored a paper accepted at EACL 2027 that trains a translator (LoRA fine-tuned Llama-3.1-8B-Instruct) to decode soft prompt embeddings into fluent natural-language task descriptions.",
+            "Outperformed the prior state of the art (InSPEcT) on every evaluation suite: 0.80 Recall / 0.68 F1 on a 5,500-task classification suite where InSPEcT scored 0/0, and 0.238 vs 0.143 Prompt ROUGE-L on general instruction tasks.",
+            "Verbalizations used as standalone prompts kept 32% of the soft prompt's task performance (InSPEcT: 13%) and transferred to gpt-4o-mini with no drop.",
+            "Engineered two Datasets-of-Datasets (5,500 synthetic tasks, 2.75M sentences) via vLLM with Pydantic-guided decoding, managed in a schema-validated SQLite pipeline.",
+            "A reusable translator trains in 3 days, against InSPEcT's projected 9–95 days of search per dataset. Datasets and 3 LoRA checkpoints are released on Hugging Face."
+        ],
         link: "",
         pdfLink: "https://arxiv.org/pdf/2605.27642",
+        hfLink: "https://huggingface.co/Suryanshg",
         screenshot: imgSoftPrompts,
         skills: ["LLM Fine-Tuning (LoRA)", "vLLM", "Dataset Engineering", "SQLite", "PyTorch", "Hugging Face"]
     },
     {
         title: "AniZenith",
-        description: "Built AniZenith, a RAG-powered discovery chatbot with a FastAPI backend and JavaScript frontend that helps anime watchers find shows matching their preferences, grounding recommendations in real show metadata via MongoDB Vector Search and cosine similarity. Designed a dual-inference architecture letting users switch between a cloud-hosted LLM and a CPU-hosted local fallback model for resilience against API outages, and containerized the stack into a single Docker image deployed across AWS ECS Fargate, GCP Cloud Run, and Azure Container Apps with GitHub Actions CI/CD and Prometheus/Grafana observability.",
+        points: [
+            "Built a RAG-powered anime discovery chatbot (FastAPI, JavaScript) after a plain LLM recommender hallucinated non-existent shows. Recommendations are grounded in real show metadata via MongoDB Vector Search.",
+            "Designed a dual-inference architecture: users can switch between a cloud-hosted Hugging Face LLM and a CPU-hosted local fallback, so the app keeps working through API outages and rate limits.",
+            "Containerized the stack into one Docker image and deployed it on AWS ECS Fargate, GCP Cloud Run and Azure Container Apps, with per-cloud IAM, secret management and dedicated VPCs.",
+            "Set up CI/CD with GitHub Actions (unit tests + image builds) and Prometheus/Grafana observability."
+        ],
         link: "https://github.com/ShafathZ/AniZenithProject",
         pdfLink: "",
         screenshot: imgAnizenith,
@@ -117,7 +210,12 @@ export const projectsData = [
     },
     {
         title: "Yelp Restaurant QA Agent",
-        description: "Built an agentic Graph RAG chatbot for restaurant Q&A, engineering a Neo4j knowledge graph — built with bart-large-mnli zero-shot metadata classification and google-embedding-001 review embeddings — to capture relational attributes like ratings, location, and amenities that plain review-embedding RAG misses. Designed a two-agent LangGraph architecture pairing a Gemini-2.5-Flash orchestrator, which rejects under-specified queries and skips unnecessary retrieval, with a Gemini-2.5-Pro Cypher retriever restricted to a read-only Cypher tool (mcp-neo4j-cypher) for defense against destructive queries. Achieved roughly 3x Factual Accuracy and 2x Entity Recall over baseline approaches, evaluated via an LLM-as-a-Judge framework using GPT-5 and Gemini 2.5 Pro.",
+        points: [
+            "Built an agentic Graph RAG chatbot after finding plain review-embedding RAG blind to Yelp's relational data (ratings, location, amenities). Engineered a Neo4j knowledge graph with bart-large-mnli zero-shot classification and review vector search.",
+            "Designed a two-agent LangGraph architecture: a Gemini-2.5-Flash orchestrator that asks clarifying questions for under-specified queries and skips unneeded retrieval, routing to a Gemini-2.5-Pro Cypher retriever.",
+            "Restricted the LLM to a read-only Cypher tool (mcp-neo4j-cypher) to guard against destructive queries, and containerized the database and MCP server with Docker.",
+            "Achieved ~3x Factual Accuracy and ~2x Entity Recall over GitHub Copilot Agent and a simple-RAG baseline, judged by GPT-5 and Gemini 2.5 Pro."
+        ],
         link: "https://github.com/Suryanshg/Yelp-Restaurant-QA-Agent",
         pdfLink: "",
         screenshot: imgAgenticGraphRAG,
@@ -125,11 +223,13 @@ export const projectsData = [
     },
     {
         title: "AI Car Racing",
-        description: "Developed and trained competitive Proximal Policy Optimization (PPO) and Advantage Actor-Critic (A2C) agents using PyTorch and Gymnasium. After diagnosing the agent exploiting the reward structure by cutting corners through grass to skip track segments, engineered a custom reward-shaping wrapper penalizing grass contact that boosted mean rewards by 62%, testing diverse CNN, attention, and residual architectures to achieve an average evaluation score of 829.",
+        points: [
+            "Caught the agent exploiting the reward by cutting corners through grass to skip track segments, and designed a reward-shaping wrapper penalizing grass contact that lifted mean rewards 62%.",
+            "Trained PPO and A2C agents (PyTorch, Gymnasium) across CNN, MLP, attention and residual policies, reaching 829 average reward over 10 episodes, above good human play (~800)."
+        ],
         link: "https://github.com/Suryanshg/AI-Car-Racing",
         pdfLink: "",
         screenshot: imgAICarRacing,
-        skills: ["Deep Reinforcement Learning (PPO / A2C)", "PyTorch", "OpenAI Gymnasium", "Reward Shaping"]
+        skills: ["Deep Reinforcement Learning (PPO / A2C)", "PyTorch", "Gymnasium", "Reward Shaping"]
     }
 ];
-
