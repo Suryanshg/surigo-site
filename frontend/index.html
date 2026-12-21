@@ -3,86 +3,100 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Suryansh Goyal | Personal Website</title>
-    <!-- Font Awesome for Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- Dela Gothic One — display font for headings -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One" rel="stylesheet">
+    <title>Suryansh Goyal | Software Engineer & AI Researcher</title>
+    <meta name="description" content="Suryansh Goyal: software engineer (3 years at Visa) and AI researcher (EACL 2027). Distributed systems, agentic AI and LLM interpretability.">
+    <meta name="theme-color" content="#faf9f6" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#141519" media="(prefers-color-scheme: dark)">
+    <!-- Link previews (LinkedIn, Slack, iMessage...) -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Suryansh Goyal | Software Engineer & AI Researcher">
+    <meta property="og:description" content="Distributed systems at Visa, LLM interpretability research at WPI (EACL 2027).">
+    <meta property="og:url" content="https://suryanshg.github.io/surigo-site/">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='3' y='3' width='58' height='58' rx='12' fill='%235a8af1' stroke='%23333' stroke-width='5'/%3E%3Ctext x='32' y='43' font-family='Arial Black,Arial,sans-serif' font-size='28' font-weight='900' fill='%23fff' text-anchor='middle'%3ESG%3C/text%3E%3C/svg%3E">
+    <!-- Apply the saved / system theme before first paint, so dark mode never flashes light -->
+    <script>
+        try {
+            const t = localStorage.getItem('theme');
+            if (t === 'dark' || (!t && matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.dataset.theme = 'dark';
+            }
+        } catch (e) {}
+    </script>
 </head>
 <body>
+    <a class="skip-link" href="#experience">Skip to content</a>
 
-    <header>
-        <nav>
-            <!-- Desktop: nav-links on left, contact-links on right -->
+    <header id="site-header">
+        <nav aria-label="Main">
+            <a href="#top" class="brand" aria-label="Suryansh Goyal, back to top">
+                <span class="brand-mark">SG</span>
+                <span class="brand-name">Suryansh Goyal</span>
+            </a>
+
             <div class="nav-links">
-                <a href="#" class="nav-link">
-                    <i class="fa-solid fa-user"></i>
-                    About
-                </a>
-                <a href="#experience" class="nav-link">
-                    <i class="fa-solid fa-briefcase"></i>
-                    Experience
-                </a>
-                <a href="#projects" class="nav-link">
-                    <i class="fa-solid fa-screwdriver-wrench"></i>
-                    Projects
-                </a>
-                <a href="#education" class="nav-link">
-                    <i class="fa-solid fa-book"></i>
-                    Education
-                </a>
-                <a href="#skills" class="nav-link">
-                    <i class="fa-sharp fa-solid fa-star"></i>
-                    Skills
-                </a>
+                <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+                <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+                <a href="#education" class="nav-link" data-section="education">Education</a>
+                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
             </div>
 
-            <div class="contact-links">
-                <a href="https://www.linkedin.com/in/suryanshgoyal/" target="_blank" class="contact-link">
-                    <i class="fa-brands fa-linkedin"></i>
-                    LinkedIn
+            <div class="nav-actions">
+                <div class="contact-links">
+                    <a href="https://www.linkedin.com/in/suryanshgoyal/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn" title="LinkedIn">
+                        <span data-icon="linkedin"></span>
+                    </a>
+                    <a href="https://www.github.com/Suryanshg" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub" title="GitHub">
+                        <span data-icon="github"></span>
+                    </a>
+                </div>
+                <button class="icon-btn theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+                    <span data-icon="moon" class="theme-icon-dark"></span>
+                    <span data-icon="sun" class="theme-icon-light"></span>
+                </button>
+                <a href="mailto:sgoyal@wpi.edu" class="cta-btn" data-contact>
+                    <span data-icon="paper-plane"></span> Contact
                 </a>
-                <a href="https://www.github.com/Suryanshg" target="_blank" class="contact-link">
-                    <i class="fa-brands fa-github"></i>
-                    GitHub
-                </a>
-                <a href="mailto:suryanshg47@gmail.com" class="contact-link">
-                    <i class="fa-solid fa-envelope"></i>
-                    Email
-                </a>
+                <!-- Mobile only: hamburger toggle -->
+                <button class="hamburger-btn" id="hamburger-btn" type="button" aria-label="Toggle navigation" aria-expanded="false" aria-controls="mobile-menu">
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                    <span class="hamburger-bar"></span>
+                </button>
             </div>
-
-            <!-- Mobile only: hamburger toggle -->
-            <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle navigation" aria-expanded="false">
-                <span class="hamburger-bar"></span>
-                <span class="hamburger-bar"></span>
-                <span class="hamburger-bar"></span>
-            </button>
         </nav>
 
-        <!-- Mobile drawer — contacts only -->
+        <!-- Mobile drawer: overlays the page, so opening/closing never shifts the layout -->
         <div class="mobile-menu" id="mobile-menu" aria-hidden="true">
-            <a href="https://www.linkedin.com/in/suryanshgoyal/" target="_blank" class="mobile-nav-link">
-                <i class="fa-brands fa-linkedin"></i> LinkedIn
-            </a>
-            <a href="https://www.github.com/Suryanshg" target="_blank" class="mobile-nav-link">
-                <i class="fa-brands fa-github"></i> GitHub
-            </a>
-            <a href="mailto:suryanshg47@gmail.com" class="mobile-nav-link">
-                <i class="fa-solid fa-envelope"></i> Email
-            </a>
+            <a href="#experience" class="mobile-nav-link"><span data-icon="briefcase"></span> Experience</a>
+            <a href="#projects" class="mobile-nav-link"><span data-icon="screwdriver-wrench"></span> Projects</a>
+            <a href="#education" class="mobile-nav-link"><span data-icon="graduation-cap"></span> Education</a>
+            <a href="#skills" class="mobile-nav-link"><span data-icon="star"></span> Skills</a>
+            <div class="mobile-menu-divider"></div>
+            <div class="mobile-contact-row">
+                <a href="https://www.linkedin.com/in/suryanshgoyal/" target="_blank" rel="noopener" class="icon-btn" aria-label="LinkedIn">
+                    <span data-icon="linkedin"></span>
+                </a>
+                <a href="https://www.github.com/Suryanshg" target="_blank" rel="noopener" class="icon-btn" aria-label="GitHub">
+                    <span data-icon="github"></span>
+                </a>
+            </div>
         </div>
+
+        <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <main>
+    <main id="top">
         <!-- Bio Section -->
         <section id="bio">
-            <!-- Hero: pic + name/tagline side by side -->
-            <div class="bio-hero">
-                <div class="hero-pic-wrapper">
-                    <img src="src/assets/images/ProfilePicture.jpg" alt="Suryansh Goyal Profile" class="profile-pic">
+            <div class="bio-hero reveal">
+                <div class="hero-pic-col">
+                    <div class="hero-pic-wrapper">
+                        <img src="src/assets/images/ProfilePicture.webp" alt="Suryansh Goyal" class="profile-pic" width="250" height="300" fetchpriority="high">
+                    </div>
+                    <div class="availability">
+                        <span class="pulse-dot" aria-hidden="true"></span>
+                        <span>Open to full-time roles<br>Willing to relocate</span>
+                    </div>
                 </div>
                 <div class="bio-hero-text">
                     <h1>Suryansh<br>Goyal</h1>
@@ -93,46 +107,97 @@
                         <span class="role-dot">·</span>
                         <span class="tagline-highlight">Relentless Debugger</span>
                     </div>
-                    <div class="hero-about" id="hero-about"></div>
-                    <div class="hero-stats">
-                        <div class="stat-chip"><strong>Ex-SWE</strong> (3 yrs) @ Visa Inc.</div>
-                        <div class="stat-chip"><strong>EACL 2027</strong> · Co-first author</div>
-                        <div class="stat-chip"><strong>Open to full-time roles</strong> · Relocation</div>
+                    <p class="hero-about" id="hero-about"></p>
+                    <div class="hero-stats" id="hero-stats"></div>
+                    <div class="hero-cta">
+                        <a href="#projects" class="hero-btn hero-btn-primary">
+                            View my work <span data-icon="arrow-down"></span>
+                        </a>
+                        <a href="mailto:sgoyal@wpi.edu" class="hero-btn hero-btn-secondary" data-contact>
+                            <span data-icon="envelope"></span> Get in touch
+                        </a>
                     </div>
                 </div>
             </div>
 
-            <!-- Fun personal section -->
-            <div class="fun-section" id="fun-section-container"></div>
+            <!-- Fun personal strip -->
+            <div class="fun-section reveal" id="fun-section-container"></div>
         </section>
 
-        <!-- Experience Section -->
         <section id="experience" class="content-section">
-            <h2>Experience</h2>
-            <div id="experience-container"></div>
+            <div class="section-head reveal">
+                <span class="section-index">01</span>
+                <h2>Experience</h2>
+            </div>
+            <div id="experience-container" class="timeline"></div>
         </section>
 
-        <!-- Projects Section -->
         <section id="projects" class="content-section">
-            <h2>Projects</h2>
-            <div id="projects-grid" class="projects-grid"></div>
+            <div class="section-head reveal">
+                <span class="section-index">02</span>
+                <h2>Projects</h2>
+            </div>
+            <div id="projects-list" class="projects-list"></div>
         </section>
 
-        <!-- Education Section -->
         <section id="education" class="content-section">
-            <h2>Education</h2>
+            <div class="section-head reveal">
+                <span class="section-index">03</span>
+                <h2>Education</h2>
+            </div>
             <div id="education-container"></div>
         </section>
 
-        <!-- Skill Set Section -->
         <section id="skills" class="content-section">
-            <h2>Skills</h2>
+            <div class="section-head reveal">
+                <span class="section-index">04</span>
+                <h2>Skills</h2>
+            </div>
             <div id="skills-grid" class="skills-grid"></div>
         </section>
-
     </main>
 
-    <!-- Connects to a JavaScript logic file -->
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div class="footer-cta reveal">
+                <h2>Let's build something.</h2>
+                <p>I'm looking for full-time Software Engineering, AI Engineering, ML Engineering and Forward Deployed Engineering roles. The fastest way to reach me is email.</p>
+                <a href="mailto:sgoyal@wpi.edu" class="hero-btn hero-btn-primary" data-contact>
+                    <span data-icon="envelope"></span> <span class="contact-email-text">sgoyal@wpi.edu</span>
+                </a>
+            </div>
+            <div class="footer-bottom">
+                <span>© <span id="year"></span> Suryansh Goyal</span>
+                <div class="footer-links">
+                    <a href="https://www.linkedin.com/in/suryanshgoyal/" target="_blank" rel="noopener" aria-label="LinkedIn"><span data-icon="linkedin"></span></a>
+                    <a href="https://www.github.com/Suryanshg" target="_blank" rel="noopener" aria-label="GitHub"><span data-icon="github"></span></a>
+                    <a href="#top" aria-label="Back to top"><span data-icon="arrow-up"></span></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Contact dialog: works whether or not the visitor has a mail app set up -->
+    <dialog id="contact-dialog" class="contact-dialog" aria-labelledby="contact-title">
+        <div class="contact-dialog-head">
+            <h2 id="contact-title">Say hello</h2>
+            <button type="button" class="icon-btn" data-close aria-label="Close"><span data-icon="xmark"></span></button>
+        </div>
+        <p class="contact-dialog-sub">Email is the best way to reach me.</p>
+        <div class="email-row">
+            <span class="contact-email-text email-value">sgoyal@wpi.edu</span>
+            <button type="button" class="copy-btn" id="copy-email">
+                <span data-icon="copy" class="copy-icon"></span><span data-icon="check" class="check-icon"></span>
+                <span class="copy-label">Copy</span>
+            </button>
+        </div>
+        <div class="mail-options">
+            <a class="mail-option" id="mail-app" href="mailto:sgoyal@wpi.edu"><span data-icon="envelope"></span> Mail app</a>
+            <a class="mail-option" id="mail-gmail" target="_blank" rel="noopener"><span data-icon="google"></span> Gmail</a>
+            <a class="mail-option" id="mail-outlook" target="_blank" rel="noopener"><span data-icon="microsoft"></span> Outlook</a>
+        </div>
+    </dialog>
+
     <script type="module" src="src/main.js"></script>
 </body>
 </html>

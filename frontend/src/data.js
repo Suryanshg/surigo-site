@@ -1,15 +1,26 @@
 // Screenshot images — imported as ES modules so Vite bundles them correctly
 // and resolves paths properly when deployed to GitHub Pages (/surigo-site/ base).
-import imgSoftPrompts from './assets/images/SoftPromptsWorkflow.png';
-import imgAnizenith from './assets/images/Anizenith.png';
-import imgAgenticGraphRAG from './assets/images/AgenticGraphRAG.png';
-import imgAICarRacing from './assets/images/AI-CarRacing.png';
+import imgSoftPrompts from './assets/images/SoftPromptsDiagram.webp';
+import imgAnizenith from './assets/images/Anizenith.webp';
+import imgAgenticGraphRAG from './assets/images/AgenticGraphRAG.svg';
+import imgAICarRacing from './assets/images/AI-CarRacing.webp';
+import imgWPISeal from './assets/images/WPI-seal.webp';
+
+// Used by every Contact / Email button and the contact dialog
+export const contactEmail = "sgoyal@wpi.edu";
 
 export const heroAboutText = `
 MS CS at WPI (Dec 2026, 4.0 GPA), with 3 years building reactive, high-throughput payment systems at Visa.
 I work across distributed systems and applied AI. My research covers LLM interpretability (EACL 2027)
 and self-querying ASR for meeting assistants.
 `
+
+// Short proof points shown as chips under the intro
+export const heroStats = [
+    { strong: "3 yrs", text: "SWE @ Visa Inc." },
+    { strong: "EACL 2027", text: "Co-first author" },
+    { strong: "4.0 GPA", text: "MS CS @ WPI" }
+];
 
 export const funFacts = {
     title: "Beyond the Code",
@@ -27,12 +38,14 @@ export const funFacts = {
 
 // Experience entries use `highlights`: grouped bullet lists, one group per
 // sub-project. main.js falls back to a plain `description` string if present.
+// `summary` is the one-liner shown while the role is collapsed.
 export const experienceData = [
     {
         title: "Senior Software Engineer",
         company: "Visa Inc.",
-        logoClass: "fa-brands fa-cc-visa",
+        logoIcon: "cc-visa",
         date: "July 2024 – June 2025",
+        summary: "Delivered a reactive FX-rate matching service, a REST API simulator adopted by 10+ teams, and an agentic CLI that fixes SonarQube code smells.",
         highlights: [
             {
                 heading: "Dynamic Currency Conversion",
@@ -75,8 +88,9 @@ export const experienceData = [
     {
         title: "Software Engineer",
         company: "Visa Inc.",
-        logoClass: "fa-brands fa-cc-visa",
+        logoIcon: "cc-visa",
         date: "June 2022 – June 2024",
+        summary: "Shipped reactive microservices for Visa's Alias Directory (100+ client banks), tuned them under load, and de-risked its migration to GCP.",
         highlights: [
             {
                 heading: "Alias Directory Service: Reactive Microservices",
@@ -116,8 +130,9 @@ export const experienceData = [
     {
         title: "Software Engineer Intern",
         company: "Visa Inc.",
-        logoClass: "fa-brands fa-cc-visa",
+        logoIcon: "cc-visa",
         date: "May 2020 – July 2020, May 2021 – August 2021",
+        summary: "Raised Alias Directory throughput 25% by tuning outbound HTTP calls, and built a Spring Boot e-gift card app.",
         highlights: [
             {
                 points: [
@@ -133,26 +148,32 @@ export const experienceData = [
 export const skillsData = [
     {
         skillType: "Programming Languages",
+        icon: "code",
         skillsList: ["Java", "Python", "JavaScript", "C++", "C", "Bash"]
     },
     {
         skillType: "AI/ML",
+        icon: "brain",
         skillsList: ["PyTorch", "vLLM", "NumPy", "LangChain", "LangGraph", "Hugging Face", "Tensorboard", "Pandas", "RAG", "LoRA / QLoRA", "LLM-as-a-Judge", "Gymnasium"]
     },
     {
         skillType: "Backend & Web",
+        icon: "server",
         skillsList: ["Spring Boot", "Spring WebFlux", "FastAPI", "GraalVM", "Maven", "Postman", "Mockito", "Apache Kafka", "Caffeine", "REST APIs"]
     },
     {
         skillType: "Databases",
+        icon: "database",
         skillsList: ["MongoDB", "MySQL", "PostgreSQL", "Neo4j", "ChromaDB"]
     },
     {
         skillType: "DevOps & Observability",
+        icon: "gears",
         skillsList: ["Git", "Linux", "Docker", "GitHub Actions", "AWS", "GCP", "Azure", "SLURM", "Grafana", "Prometheus", "Splunk", "Loki", "JMeter", "VisualVM", "Distributed Tracing"]
     },
     {
         skillType: "Agentic Engineering",
+        icon: "robot",
         skillsList: ["Claude Code", "Antigravity", "GitHub Copilot", "MCP", "Spec-driven workflows (CLAUDE.md / AGENTS.md)", "Human-in-the-loop guardrails"]
     },
 
@@ -161,6 +182,8 @@ export const skillsData = [
 export const educationData = [
     {
         institution: "Worcester Polytechnic Institute",
+        logo: imgWPISeal,
+        location: "Worcester, MA",
         degree: "M.S. Computer Science",
         date: "Dec 2026",
         coursework: "Generative AI, Natural Language Processing, Reinforcement Learning, MLDevOps",
@@ -169,6 +192,8 @@ export const educationData = [
     },
     {
         institution: "Worcester Polytechnic Institute",
+        logo: imgWPISeal,
+        location: "Worcester, MA",
         degree: "B.S. Computer Science",
         date: "May 2022",
         coursework: "Machine Learning, Artificial Intelligence, Analysis of Algorithms, Data Visualization, Software Engineering",
@@ -177,11 +202,17 @@ export const educationData = [
     }
 ];
 
-// Projects use `points` (bullet list). Optional links: `link` (GitHub),
-// `pdfLink` (paper), `hfLink` (Hugging Face).
+// Projects use `points` (bullet list, shown when expanded) and `summary`
+// (always visible). `category` is the small label above the title.
+// Optional links: `link` (GitHub), `pdfLink` (paper), `hfLink` (Hugging Face).
+// `screenshotFit: "contain"` shows the whole image (for diagrams) instead of cropping it;
+// `screenshotBg` fills the space around a contained image (default white);
+// `screenshotLayout: "wide"` puts a very wide image across the top of the card.
 export const projectsData = [
     {
         title: "Learning to Translate from Soft to Hard LLM Prompts",
+        category: "Research · EACL 2027",
+        summary: "Fine-tuned Llama-3.1-8B (LoRA) to decode soft prompt embeddings into readable task descriptions, beating the prior state of the art on every evaluation suite.",
         points: [
             "Co-first-authored a paper accepted at EACL 2027 that trains a translator (LoRA fine-tuned Llama-3.1-8B-Instruct) to decode soft prompt embeddings into fluent natural-language task descriptions.",
             "Outperformed the prior state of the art (InSPEcT) on every evaluation suite: 0.80 Recall / 0.68 F1 on a 5,500-task classification suite where InSPEcT scored 0/0, and 0.238 vs 0.143 Prompt ROUGE-L on general instruction tasks.",
@@ -193,10 +224,13 @@ export const projectsData = [
         pdfLink: "https://arxiv.org/pdf/2605.27642",
         hfLink: "https://huggingface.co/Suryanshg",
         screenshot: imgSoftPrompts,
+        screenshotLayout: "wide", // very wide diagram: full-width banner on top of the card
         skills: ["LLM Fine-Tuning (LoRA)", "vLLM", "Dataset Engineering", "SQLite", "PyTorch", "Hugging Face"]
     },
     {
         title: "AniZenith",
+        category: "Full-stack AI · Multi-cloud",
+        summary: "A RAG-powered anime discovery chatbot grounded in real show metadata, with cloud and local inference paths and deployments on AWS, GCP and Azure.",
         points: [
             "Built a RAG-powered anime discovery chatbot (FastAPI, JavaScript) after a plain LLM recommender hallucinated non-existent shows. Recommendations are grounded in real show metadata via MongoDB Vector Search.",
             "Designed a dual-inference architecture: users can switch between a cloud-hosted Hugging Face LLM and a CPU-hosted local fallback, so the app keeps working through API outages and rate limits.",
@@ -206,10 +240,14 @@ export const projectsData = [
         link: "https://github.com/ShafathZ/AniZenithProject",
         pdfLink: "",
         screenshot: imgAnizenith,
+        screenshotFit: "contain", // source is only 512px wide: cropping would enlarge and blur it
+        screenshotBg: "#0b0d24",
         skills: ["Multi-Cloud Deployment (AWS / GCP / Azure)", "FastAPI", "GitHub Actions", "Docker", "MongoDB Vector Search"]
     },
     {
         title: "Yelp Restaurant QA Agent",
+        category: "Agentic AI · Graph RAG",
+        summary: "A two-agent LangGraph chatbot over a Neo4j knowledge graph of Yelp data, with ~3x the factual accuracy of GitHub Copilot Agent and a simple-RAG baseline.",
         points: [
             "Built an agentic Graph RAG chatbot after finding plain review-embedding RAG blind to Yelp's relational data (ratings, location, amenities). Engineered a Neo4j knowledge graph with bart-large-mnli zero-shot classification and review vector search.",
             "Designed a two-agent LangGraph architecture: a Gemini-2.5-Flash orchestrator that asks clarifying questions for under-specified queries and skips unneeded retrieval, routing to a Gemini-2.5-Pro Cypher retriever.",
@@ -219,10 +257,13 @@ export const projectsData = [
         link: "https://github.com/Suryanshg/Yelp-Restaurant-QA-Agent",
         pdfLink: "",
         screenshot: imgAgenticGraphRAG,
+        screenshotFit: "contain", // diagram: show whole image instead of cropping
         skills: ["LangGraph", "Neo4j", "Graph RAG", "Agentic RAG", "Docker", "LLM-as-a-Judge Eval"]
     },
     {
         title: "AI Car Racing",
+        category: "Reinforcement Learning",
+        summary: "PPO and A2C agents for car racing that average 829 reward, above good human play, after reward shaping stopped them cutting corners.",
         points: [
             "Caught the agent exploiting the reward by cutting corners through grass to skip track segments, and designed a reward-shaping wrapper penalizing grass contact that lifted mean rewards 62%.",
             "Trained PPO and A2C agents (PyTorch, Gymnasium) across CNN, MLP, attention and residual policies, reaching 829 average reward over 10 episodes, above good human play (~800)."
