@@ -2,7 +2,7 @@
 // and resolves paths properly when deployed to GitHub Pages (/surigo-site/ base).
 import imgSoftPrompts from './assets/images/SoftPromptsDiagram.webp';
 import imgAnizenith from './assets/images/Anizenith.webp';
-import imgAgenticGraphRAG from './assets/images/AgenticGraphRAG.webp';
+import imgAgenticGraphRAG from './assets/images/AgenticGraphRAG.svg';
 import imgAICarRacing from './assets/images/AI-CarRacing.webp';
 import imgWPISeal from './assets/images/WPI-seal.webp';
 
@@ -206,6 +206,7 @@ export const educationData = [
 // (always visible). `category` is the small label above the title.
 // Optional links: `link` (GitHub), `pdfLink` (paper), `hfLink` (Hugging Face).
 // `screenshotFit: "contain"` shows the whole image (for diagrams) instead of cropping it;
+// `screenshotBg` fills the space around a contained image (default white);
 // `screenshotLayout: "wide"` puts a very wide image across the top of the card.
 export const projectsData = [
     {
@@ -239,6 +240,8 @@ export const projectsData = [
         link: "https://github.com/ShafathZ/AniZenithProject",
         pdfLink: "",
         screenshot: imgAnizenith,
+        screenshotFit: "contain", // source is only 512px wide: cropping would enlarge and blur it
+        screenshotBg: "#0b0d24",
         skills: ["Multi-Cloud Deployment (AWS / GCP / Azure)", "FastAPI", "GitHub Actions", "Docker", "MongoDB Vector Search"]
     },
     {

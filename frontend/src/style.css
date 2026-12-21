@@ -399,6 +399,15 @@ main {
   padding: 2.5rem 3rem;
 }
 
+/* Photo with the availability badge underneath */
+.hero-pic-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  flex-shrink: 0;
+}
+
 .hero-pic-wrapper {
   position: relative;
   flex-shrink: 0;
@@ -429,11 +438,11 @@ main {
 .availability {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 1rem;
-  padding: 4px 12px;
+  gap: 12px;
+  padding: 6px 18px;
   font-size: 0.8rem;
   font-weight: 700;
+  line-height: 1.4;
   background: var(--surface);
   border: 2px solid var(--ink);
   border-radius: 999px;
@@ -441,6 +450,7 @@ main {
 
 .pulse-dot {
   position: relative;
+  flex-shrink: 0;
   width: 9px;
   height: 9px;
   background: #22c55e;
@@ -871,6 +881,7 @@ main {
 .project-card:hover .project-screenshot img { transform: scale(1.04); }
 
 .project-screenshot img.fit-contain { object-fit: contain; padding: 0.6rem; }
+.project-screenshot.has-bg img.fit-contain { padding: 0; }
 
 /* Very wide diagram: full-width banner above the text */
 .project-card.layout-wide .project-top { grid-template-columns: 1fr; }

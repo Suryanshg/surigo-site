@@ -150,7 +150,7 @@ projectsData.forEach(proj => {
     card.className = `project-card reveal${proj.screenshotLayout === 'wide' ? ' layout-wide' : ''}`;
     card.innerHTML = `
         <div class="project-top">
-            <div class="project-screenshot">${screenshotHTML}</div>
+            <div class="project-screenshot${proj.screenshotBg ? ' has-bg' : ''}"${proj.screenshotBg ? ` style="background-color: ${proj.screenshotBg}"` : ''}>${screenshotHTML}</div>
             <div class="project-body">
                 ${proj.category ? `<span class="project-category">${proj.category}</span>` : ''}
                 <h3>${proj.title}</h3>
