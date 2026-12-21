@@ -63,7 +63,7 @@ export const experienceData = [
             {
                 heading: "Agentic SonarQube Remediation CLI",
                 points: [
-                    "Built an agentic CLI (Python, LangChain, GPT-4o, Mistral NeMo) that remediates SonarQube code smells, with human-in-the-loop review on every run. It replaced a ~1-day-per-repo manual chore each monthly release.",
+                    "Built an agentic CLI (Python, LangChain, GPT-4o, Mistral NeMo) that remediates SonarQube code smells, with human-in-the-loop review on every run. It reduced a ~1-day-per-repo manual chore each monthly release.",
                     "Shipped the first version in 2 weeks against a ~1-month estimate, despite deliberately unclear PoC requirements.",
                     "Drove adoption across 5 pilot teams, reaching 10+ findings remediated per session per team. Pilot use mapped what the agent could handle: info and minor findings worked zero-shot, while major and critical ones needed human correction."
                 ]
@@ -218,7 +218,7 @@ export const projectsData = [
             "Outperformed the prior state of the art (InSPEcT) on every evaluation suite: 0.80 Recall / 0.68 F1 on a 5,500-task classification suite where InSPEcT scored 0/0, and 0.238 vs 0.143 Prompt ROUGE-L on general instruction tasks.",
             "Verbalizations used as standalone prompts kept 32% of the soft prompt's task performance (InSPEcT: 13%) and transferred to gpt-4o-mini with no drop.",
             "Engineered two Datasets-of-Datasets (5,500 synthetic tasks, 2.75M sentences) via vLLM with Pydantic-guided decoding, managed in a schema-validated SQLite pipeline.",
-            "A reusable translator trains in 3 days, against InSPEcT's projected 9–95 days of search per dataset. Datasets and 3 LoRA checkpoints are released on Hugging Face."
+            "A reusable translator trains in 3 days, against InSPEcT's projected 9 days (General) to 95 days (Classification) of search per Dataset-of-Datasets. Datasets and 3 LoRA checkpoints are released on Hugging Face."
         ],
         link: "",
         pdfLink: "https://arxiv.org/pdf/2605.27642",
